@@ -1,4 +1,5 @@
 // Lista de rádios. Cada uma toca o sinal original da própria rádio pela internet.
+// Com url: toca dentro do app. Com site: abre o site oficial da rádio (quando não há link direto).
 // estilo: o filtro de cima. cidade e uf: de onde a rádio é.
 const RADIOS = [
   // Sertaneja
@@ -41,4 +42,15 @@ const RADIOS = [
   { nome: "Rádio Clube do Pará", estilo: "Notícias", cidade: "Belém", uf: "PA", url: "https://carajas2.jmvstream.com/live" },
   { nome: "Metrópole FM 101,3", estilo: "Notícias", cidade: "Salvador", uf: "BA", url: "https://listen.radioking.com/radio/268642/stream/313975" },
   { nome: "Conexão FM 98,1", estilo: "Notícias", cidade: "Palmas", uf: "TO", url: "https://ssl1.transmissaodigital.com:20441/stream" },
+
+  // Direito e notícias da Justiça
+  { nome: "Rádio Senado FM", estilo: "Direito", cidade: "Brasília", uf: "DF", url: "https://radioaovivo.senado.leg.br/fm.mp3" },
+  { nome: "Rádio Justiça (STF)", estilo: "Direito", cidade: "Brasília", uf: "DF", site: "https://radioetvjustica.jus.br/" },
+
+  // Estados Unidos: sucessos de agora
+  { nome: "Z100", estilo: "EUA Hits", cidade: "Nova York", uf: "EUA", url: "https://cloud.revma.ihrhls.com/zc1469?rj-org=n32a-e2&rj-ttl=5&rj-tok=AAABoqchUywA-cCG55rfDLgs0Q" },
+  { nome: "KIIS FM 102,7", estilo: "EUA Hits", cidade: "Los Angeles", uf: "EUA", url: "https://n2ba-e2.revma.ihrhls.com/zc185/hls.m3u8?rj-ttl=5&rj-tok=AAABoqiDUD0AigSHcVpxLt0d5w" },
+
+  // Barreiras
+  { nome: "Rádio Tropical", estilo: "Pop", cidade: "Barreiras", uf: "BA", site: "https://www.radiotropicalbarreiras.adcast.com.br/" },
 ];

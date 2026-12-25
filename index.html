@@ -33,7 +33,7 @@ label.uf{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:16px;
 select{font:inherit;font-size:17px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;flex:1}
 main{max-width:760px;margin:0 auto;padding:8px 16px}
 .lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.radio{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:16px;padding:14px;font:inherit;min-height:72px}
+.radio{text-decoration:none;display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:16px;padding:14px;font:inherit;min-height:72px}
 .radio.ativa{border-color:var(--acc)}
 .bola{flex:none;width:46px;height:46px;border-radius:50%;background:var(--acc);color:#1b1b1b;display:grid;place-items:center;font-size:20px}
 .radio b{display:block;font-size:20px;line-height:1.2}
@@ -79,8 +79,8 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
 <script src="radios.js"></script>
 <script>
 {
-  const UF_NOMES = {AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins",BR:"Rádios da internet"};
-  const ICONE = {Sertaneja:"🤠",Rock:"🎸",Axé:"🥁",Jazz:"🎷",Pop:"🎵",MPB:"🎶",Forró:"🪗",Notícias:"📻"};
+  const UF_NOMES = {AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins",BR:"Rádios da internet",EUA:"Estados Unidos"};
+  const ICONE = {Sertaneja:"🤠",Rock:"🎸",Axé:"🥁",Jazz:"🎷",Pop:"🎵",MPB:"🎶",Forró:"🪗",Notícias:"📻",Direito:"⚖️","EUA Hits":"🇺🇸"};
   const $ = id => document.getElementById(id);
   const som = $("som");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -99,14 +99,16 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
   $("uf").value = uf;
 
   const onde = r => r.uf === "BR" ? r.cidade : `${r.cidade}, ${r.uf}`;
+  const linha = r => `${r.estilo} · ${onde(r)}${r.site ? " · abre o site" : ""}`;
 
   function desenharLista() {
     const itens = RADIOS.filter(r => (estilo === "Todas" || r.estilo === estilo) && (!uf || r.uf === uf));
     $("lista").innerHTML = itens.length ? itens.map(r => {
       const i = RADIOS.indexOf(r);
-      return `<li><button class="radio${atual === r ? " ativa" : ""}" data-i="${i}">
-        <span class="bola" aria-hidden="true">${ICONE[r.estilo] || "📻"}</span>
-        <span><b>${esc(r.nome)}</b><span>${esc(r.estilo)} · ${esc(onde(r))}</span></span></button></li>`;
+      const dentro = `<span class="bola" aria-hidden="true">${ICONE[r.estilo] || "📻"}</span>
+        <span><b>${esc(r.nome)}</b><span>${esc(linha(r))}</span></span>`;
+      if (r.site) return `<li><a class="radio" href="${esc(r.site)}" target="_blank" rel="noopener">${dentro}</a></li>`;
+      return `<li><button class="radio${atual === r ? " ativa" : ""}" data-i="${i}">${dentro}</button></li>`;
     }).join("") : `<li class="vazio">Nenhuma rádio desse estilo nesse estado. Escolha outro.</li>`;
   }
 
@@ -136,7 +138,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
   }
 
   function pular(passo) {
-    const itens = RADIOS.filter(r => (estilo === "Todas" || r.estilo === estilo) && (!uf || r.uf === uf));
+    const itens = RADIOS.filter(r => r.url && (estilo === "Todas" || r.estilo === estilo) && (!uf || r.uf === uf));
     if (!itens.length) return;
     const i = itens.indexOf(atual);
     tocar(itens[(i + passo + itens.length) % itens.length]);
