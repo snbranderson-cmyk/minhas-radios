@@ -1,7 +1,7 @@
 // Guarda só a tela do app pra abrir sem internet. Sempre tenta a versão nova primeiro.
 // O som das rádios vem sempre ao vivo da internet.
-const CACHE = "radios-v4";
-const ARQ = ["./", "index.html", "radios.js?v=4", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "logo.png"];
+const CACHE = "radios-v5";
+const ARQ = ["./", "index.html", "radios.js?v=5", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "logo.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQ.map(u => new Request(u, {cache: "reload"})))).catch(() => {})); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

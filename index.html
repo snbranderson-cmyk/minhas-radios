@@ -77,7 +77,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
 
 <audio id="som" preload="none"></audio>
 
-<script src="radios.js?v=4"></script>
+<script src="radios.js?v=5"></script>
 <script>
 {
   const UF_NOMES = {AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins",BR:"Rádios da internet",EUA:"Estados Unidos"};
@@ -123,12 +123,19 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
       `${atual.estilo} · ${onde(atual)}`;
   }
 
+  // O iPhone não deixa tocar durante uma ligação ou chamada de voz.
+  function falhou(e) {
+    mostrar("erro");
+    if (e && e.name === "NotAllowedError") $("info").textContent = "O iPhone bloqueou o som. Se estiver numa ligação, termine e toque de novo.";
+  }
+
   function tocar(r) {
+    if (!r.url) return;
     atual = r; salvar();
     $("play").disabled = false;
     som.src = r.url;
     mostrar("carregando");
-    som.play().catch(() => mostrar("erro"));
+    som.play().catch(falhou);
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: r.nome, artist: `${r.estilo} · ${onde(r)}`, album: "Furaxrad Rádio",
@@ -159,7 +166,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
 
   $("play").addEventListener("click", () => {
     if (!atual) return;
-    if (som.paused) { mostrar("carregando"); som.src = atual.url; som.play().catch(() => mostrar("erro")); }
+    if (som.paused) { mostrar("carregando"); som.src = atual.url; som.play().catch(falhou); }
     else { som.pause(); som.removeAttribute("src"); som.load(); mostrar("parado"); }
   });
   $("estilos").addEventListener("click", e => {
@@ -173,7 +180,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
 
   try {
     const s = JSON.parse(localStorage.getItem("radios") || "{}");
-    const ult = RADIOS.find(r => r.url === s.ultima);
+    const ult = s.ultima && RADIOS.find(r => r.url && r.url === s.ultima);
     if (ult) { atual = ult; $("play").disabled = false; mostrar("parado"); }
   } catch (e) {}
 
