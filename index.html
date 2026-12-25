@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minhas Rádios</title>
+<meta name="theme-color" content="#0f3d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rádios">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f3d2e;--card:#16503d;--ink:#f6f3e8;--soft:#bcd6c8;--acc:#ffcf3f;--line:#2a6a54}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:18px/1.45 "Atkinson Hyperlegible",-apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(120px + env(safe-area-inset-bottom));overflow-x:clip}
+header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
+h1{font-size:34px;line-height:1.05;margin:8px 0 4px}
+header p{margin:0;color:var(--soft);font-size:16px}
+.filtros{max-width:760px;margin:0 auto;padding:12px 16px 4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:10px 16px;border-radius:999px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b1b1b;font-weight:700}
+label.uf{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:16px;color:var(--soft)}
+select{font:inherit;font-size:17px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;flex:1}
+main{max-width:760px;margin:0 auto;padding:8px 16px}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.radio{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:16px;padding:14px;font:inherit;min-height:72px}
+.radio.ativa{border-color:var(--acc)}
+.bola{flex:none;width:46px;height:46px;border-radius:50%;background:var(--acc);color:#1b1b1b;display:grid;place-items:center;font-size:20px}
+.radio b{display:block;font-size:20px;line-height:1.2}
+.radio span{display:block;color:var(--soft);font-size:16px}
+.vazio{color:var(--soft);padding:20px 0}
+.player{position:fixed;left:0;right:0;bottom:0;background:#082519;border-top:2px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.player div.in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.player button{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--acc);color:#1b1b1b;font-size:26px}
+.player button:disabled{opacity:.4}
+.player .txt{flex:1}
+.player .txt b{display:block;font-size:19px}
+.player .txt span{display:block;color:var(--soft);font-size:15px}
+.nota{max-width:760px;margin:24px auto 0;padding:0 16px;color:var(--soft);font-size:14px}
+button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Minhas Rádios</h1>
+  <p>Escolha o estilo, toque na rádio e ouça. Continua tocando com a tela bloqueada.</p>
+</header>
+
+<section class="filtros">
+  <div class="chips" id="estilos" role="group" aria-label="Estilo"></div>
+  <label class="uf">Estado <select id="uf"></select></label>
+</section>
+
+<main>
+  <ul class="lista" id="lista"></ul>
+</main>
+
+<p class="nota">Cada rádio toca o sinal original da própria emissora pela internet. Se uma não tocar, ela pode estar fora do ar agora: tente outra.</p>
+
+<div class="player">
+  <div class="in">
+    <button id="play" aria-label="Tocar" disabled>▶</button>
+    <div class="txt"><b id="tocando">Nenhuma rádio</b><span id="info">Toque numa rádio da lista</span></div>
+  </div>
+</div>
+
+<audio id="som" preload="none"></audio>
+
+<script src="radios.js"></script>
+<script>
+{
+  const UF_NOMES = {AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins",BR:"Rádios da internet"};
+  const ICONE = {Sertaneja:"🤠",Rock:"🎸",Axé:"🥁",Jazz:"🎷",Pop:"🎵",MPB:"🎶",Forró:"🪗",Notícias:"📻"};
+  const $ = id => document.getElementById(id);
+  const som = $("som");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  let estilo = "Todas", uf = "", atual = null;
+  try { const s = JSON.parse(localStorage.getItem("radios") || "{}"); estilo = s.estilo || estilo; uf = s.uf || ""; } catch (e) {}
+  const salvar = () => { try { localStorage.setItem("radios", JSON.stringify({estilo, uf, ultima: atual && atual.url})); } catch (e) {} };
+
+  const estilos = ["Todas", ...new Set(RADIOS.map(r => r.estilo))];
+  function desenharEstilos() {
+    $("estilos").innerHTML = estilos.map(e =>
+      `<button class="chip" aria-pressed="${e === estilo}" data-e="${esc(e)}">${e === "Todas" ? "Todas" : (ICONE[e] || "") + " " + esc(e)}</button>`).join("");
+  }
+  const ufs = [...new Set(RADIOS.map(r => r.uf))].sort((a, b) => (UF_NOMES[a] || a).localeCompare(UF_NOMES[b] || b));
+  $("uf").innerHTML = `<option value="">Todos os estados</option>` + ufs.map(u => `<option value="${u}">${esc(UF_NOMES[u] || u)}</option>`).join("");
+  $("uf").value = uf;
+
+  const onde = r => r.uf === "BR" ? r.cidade : `${r.cidade}, ${r.uf}`;
+
+  function desenharLista() {
+    const itens = RADIOS.filter(r => (estilo === "Todas" || r.estilo === estilo) && (!uf || r.uf === uf));
+    $("lista").innerHTML = itens.length ? itens.map(r => {
+      const i = RADIOS.indexOf(r);
+      return `<li><button class="radio${atual === r ? " ativa" : ""}" data-i="${i}">
+        <span class="bola" aria-hidden="true">${ICONE[r.estilo] || "📻"}</span>
+        <span><b>${esc(r.nome)}</b><span>${esc(r.estilo)} · ${esc(onde(r))}</span></span></button></li>`;
+    }).join("") : `<li class="vazio">Nenhuma rádio desse estilo nesse estado. Escolha outro.</li>`;
+  }
+
+  function mostrar(estado) {
+    $("play").textContent = estado === "tocando" ? "⏸" : "▶";
+    $("play").setAttribute("aria-label", estado === "tocando" ? "Pausar" : "Tocar");
+    if (!atual) return;
+    $("tocando").textContent = atual.nome;
+    $("info").textContent = estado === "carregando" ? "Conectando..." :
+      estado === "erro" ? "Esta rádio não respondeu agora. Tente outra." :
+      `${atual.estilo} · ${onde(atual)}`;
+  }
+
+  function tocar(r) {
+    atual = r; salvar();
+    $("play").disabled = false;
+    som.src = r.url;
+    mostrar("carregando");
+    som.play().catch(() => mostrar("erro"));
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: r.nome, artist: `${r.estilo} · ${onde(r)}`, album: "Minhas Rádios",
+        artwork: [{src: "icon-512.png", sizes: "512x512", type: "image/png"}]
+      });
+    }
+    desenharLista();
+  }
+
+  function pular(passo) {
+    const itens = RADIOS.filter(r => (estilo === "Todas" || r.estilo === estilo) && (!uf || r.uf === uf));
+    if (!itens.length) return;
+    const i = itens.indexOf(atual);
+    tocar(itens[(i + passo + itens.length) % itens.length]);
+  }
+
+  som.addEventListener("playing", () => mostrar("tocando"));
+  som.addEventListener("pause", () => mostrar("parado"));
+  som.addEventListener("waiting", () => mostrar("carregando"));
+  som.addEventListener("error", () => mostrar("erro"));
+
+  if ("mediaSession" in navigator) {
+    navigator.mediaSession.setActionHandler("play", () => atual && (som.src ? som.play() : tocar(atual)));
+    navigator.mediaSession.setActionHandler("pause", () => som.pause());
+    try { navigator.mediaSession.setActionHandler("nexttrack", () => pular(1)); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler("previoustrack", () => pular(-1)); } catch (e) {}
+  }
+
+  $("play").addEventListener("click", () => {
+    if (!atual) return;
+    if (som.paused) { mostrar("carregando"); som.src = atual.url; som.play().catch(() => mostrar("erro")); }
+    else { som.pause(); som.removeAttribute("src"); som.load(); mostrar("parado"); }
+  });
+  $("estilos").addEventListener("click", e => {
+    const b = e.target.closest("[data-e]"); if (!b) return;
+    estilo = b.dataset.e; salvar(); desenharEstilos(); desenharLista();
+  });
+  $("uf").addEventListener("change", e => { uf = e.target.value; salvar(); desenharLista(); });
+  $("lista").addEventListener("click", e => {
+    const b = e.target.closest("[data-i]"); if (b) tocar(RADIOS[+b.dataset.i]);
+  });
+
+  try {
+    const s = JSON.parse(localStorage.getItem("radios") || "{}");
+    const ult = RADIOS.find(r => r.url === s.ultima);
+    if (ult) { atual = ult; $("play").disabled = false; mostrar("parado"); }
+  } catch (e) {}
+
+  desenharEstilos(); desenharLista();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
