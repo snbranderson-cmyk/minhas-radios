@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Minhas Rádios</title>
-<meta name="theme-color" content="#0f3d2e">
+<title>Furaxrad Rádio</title>
+<meta name="theme-color" content="#0e2240">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Rádios">
+<meta name="apple-mobile-web-app-title" content="Furaxrad">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,12 +16,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f3d2e;--card:#16503d;--ink:#f6f3e8;--soft:#bcd6c8;--acc:#ffcf3f;--line:#2a6a54}
+:root{--bg:#0e2240;--card:#173263;--ink:#f6f4ee;--soft:#c3cde0;--acc:#ffb000;--line:#2b4a80}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:18px/1.45 "Atkinson Hyperlegible",-apple-system,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(120px + env(safe-area-inset-bottom));overflow-x:clip}
 header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
 h1{font-size:34px;line-height:1.05;margin:8px 0 4px}
+.logo{display:block;width:120px;height:120px;border-radius:24px;background:#fff;margin:4px 0 12px}
 header p{margin:0;color:var(--soft);font-size:16px}
 .filtros{max-width:760px;margin:0 auto;padding:12px 16px 4px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
@@ -38,7 +39,7 @@ main{max-width:760px;margin:0 auto;padding:8px 16px}
 .radio b{display:block;font-size:20px;line-height:1.2}
 .radio span{display:block;color:var(--soft);font-size:16px}
 .vazio{color:var(--soft);padding:20px 0}
-.player{position:fixed;left:0;right:0;bottom:0;background:#082519;border-top:2px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.player{position:fixed;left:0;right:0;bottom:0;background:#081733;border-top:2px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .player div.in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
 .player button{flex:none;width:64px;height:64px;border-radius:50%;border:0;background:var(--acc);color:#1b1b1b;font-size:26px}
 .player button:disabled{opacity:.4}
@@ -51,7 +52,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
 </head>
 <body>
 <header>
-  <h1>Minhas Rádios</h1>
+  <img class="logo" src="logo.png" alt="Furaxrad Rádio" width="120" height="120">
   <p>Escolha o estilo, toque na rádio e ouça. Continua tocando com a tela bloqueada.</p>
 </header>
 
@@ -127,7 +128,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:
     som.play().catch(() => mostrar("erro"));
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: r.nome, artist: `${r.estilo} · ${onde(r)}`, album: "Minhas Rádios",
+        title: r.nome, artist: `${r.estilo} · ${onde(r)}`, album: "Furaxrad Rádio",
         artwork: [{src: "icon-512.png", sizes: "512x512", type: "image/png"}]
       });
     }

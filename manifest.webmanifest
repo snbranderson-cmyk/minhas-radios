@@ -1,11 +1,11 @@
 {
-  "name": "Minhas Rádios",
-  "short_name": "Rádios",
+  "name": "Furaxrad Rádio",
+  "short_name": "Furaxrad",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f3d2e",
-  "theme_color": "#0f3d2e",
+  "background_color": "#0e2240",
+  "theme_color": "#0e2240",
   "lang": "pt-BR",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
