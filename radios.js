@@ -54,4 +54,9 @@ const RADIOS = [
 
   // Barreiras
   { nome: "Rádio Tropical", logo: "https://www.google.com/s2/favicons?sz=128&domain=radiotropicalbarreiras.adcast.com.br", estilo: "Pop", cidade: "Barreiras", uf: "BA", site: "https://www.radiotropicalbarreiras.adcast.com.br/" },
+  { nome: "Rádio Vale 90,5", logo: "https://www.google.com/s2/favicons?sz=128&domain=radiovale.com.br", estilo: "Pop", cidade: "Barreiras", uf: "BA", site: "https://radiovale.com.br/" },
+  { nome: "Transamérica 97,7", logo: "https://www.google.com/s2/favicons?sz=128&domain=transamericabarreiras.com.br", estilo: "Pop", cidade: "Barreiras", uf: "BA", site: "http://transamericabarreiras.com.br/" },
+  { nome: "Oeste FM 98,5", logo: "https://www.google.com/s2/favicons?sz=128&domain=oestefmbarreiras.com.br", estilo: "Pop", cidade: "Barreiras", uf: "BA", site: "https://www.oestefmbarreiras.com.br/" },
+  { nome: "Jovem Pan 89,5 Barreiras", logo: "https://www.google.com/s2/favicons?sz=128&domain=jovempan.com.br", estilo: "Pop", cidade: "Barreiras", uf: "BA", site: "https://jovempan.com.br/afiliada/barreiras-fm" },
+  { nome: "Carajás FM 105,9", logo: "https://www.google.com/s2/favicons?sz=128&domain=radiowebcarajas.com", estilo: "Pop", cidade: "Barreiras", uf: "BA", site: "https://www.radiowebcarajas.com/" },
 ];
