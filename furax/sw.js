@@ -1,6 +1,6 @@
 // Furax Studio (iPad) - guarda o app no iPad para abrir rápido e sem internet.
 // Telas e código: tenta a versão nova primeiro. Arquivos grandes (IA, fontes, 3D): guarda e reusa.
-const CACHE = 'furax-1.0.3-6166c09c';
+const CACHE = 'furax-1.0.3-d4d280f0';
 const BIG = /\/(lib|vendor|models|fonts)\//;
 self.addEventListener('install', (e) => { self.skipWaiting(); });
 self.addEventListener('activate', (e) => {

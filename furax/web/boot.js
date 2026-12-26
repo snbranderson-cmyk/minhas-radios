@@ -313,6 +313,10 @@
       // limpa temporários
       for (const k of Array.from(files.keys())) if (k.startsWith('/tmp/')) { files.delete(k); persist(k); }
     }
+    if (PAGE === 'editor') {
+      let gl2 = null; try { gl2 = document.createElement('canvas').getContext('webgl2'); } catch (e) {}
+      if (!gl2) showErr('Este navegador não liga a parte gráfica (WebGL2). No iPad: abra no Safari e atualize o iPadOS em Ajustes > Geral > Atualização de Software.');
+    }
     for (const s of SCRIPTS) await loadScript(s.startsWith('~') ? SITE + s.slice(1) : s, /\.mjs$|three3d\.js$|^module:/.test(s) || s.endsWith('#module'));
     readyRes();
   })();
