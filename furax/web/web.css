@@ -1,0 +1,53 @@
+/* Furax Studio no iPad (Safari) - ajustes de toque e de tela */
+html, body { overscroll-behavior: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+#app { height: 100vh; height: 100dvh; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+input, textarea, select, [contenteditable] { -webkit-user-select: text; user-select: text; font-size: 16px; }
+#topbar { overflow-x: auto; scrollbar-width: none; }
+#topbar::-webkit-scrollbar { display: none; }
+#topbar .tb, .ws { min-height: 30px; }
+#tlScroll, #tlTracks, #ruler, #monitor, #view, #playhead, .ph-head, #miniBar, #toolcol, #meters { touch-action: none; }
+.tabbody, .modal .mbody, .wel-main, #webExports .list { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+/* agulha da linha do tempo mais fácil de pegar com o dedo */
+.ph-head::before { content: ''; position: absolute; left: -14px; right: -14px; top: -6px; bottom: -14px; }
+#miniBar { height: 16px; }
+#miniFill { top: 7px; }
+/* menus maiores para o dedo */
+.ctx div { padding: 10px 16px; font-size: 15px; }
+.ctx { min-width: 240px; max-height: 80vh; overflow-y: auto; }
+input[type=range] { min-height: 26px; }
+input[type=checkbox] { width: 20px; height: 20px; }
+
+/* central de exportação */
+#webExports { position: fixed; right: 12px; top: 52px; width: 400px; max-width: calc(100vw - 24px); max-height: 70vh; z-index: 70; background: var(--bg2); border: 1px solid var(--line2); border-radius: 10px; box-shadow: 0 14px 40px rgba(0,0,0,.55); display: flex; flex-direction: column; }
+#webExports header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; font-size: 15px; }
+#webExports header .x { background: none; border: 0; font-size: 26px; line-height: 1; color: var(--tx2); padding: 0 6px; }
+#webExports .list { overflow-y: auto; padding: 0 10px 10px; }
+.xp-row { background: var(--bg1); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-top: 8px; }
+.xp-t { font-weight: 600; margin-bottom: 6px; word-break: break-all; }
+.xp-bar { height: 6px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+.xp-bar div { height: 100%; background: var(--acc); transition: width .3s; }
+.xp-row.done .xp-bar div { background: #3c9a6a; }
+.xp-row.error .xp-bar div { background: #c0392b; }
+.xp-s { color: var(--tx2); font-size: 12px; margin: 6px 0; }
+.xp-row.error .xp-s { color: #ff8b7b; }
+.xp-row .btnrow { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* aviso para pôr na Tela de Início */
+#webInstall { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 80; background: var(--bg3); border: 1px solid var(--acc); border-radius: 10px; padding: 10px 12px; display: flex; gap: 12px; align-items: center; font-size: 15px; box-shadow: 0 10px 30px rgba(0,0,0,.5); max-width: 92vw; }
+#webInstall button { background: var(--acc); color: #111; border: 0; border-radius: 6px; padding: 7px 12px; font-weight: 600; }
+#webInstall .shr { display: inline-block; border: 1px solid var(--tx2); border-radius: 4px; padding: 0 4px; font-size: 12px; }
+
+/* tela de carregar */
+#webSplash { position: fixed; inset: 0; z-index: 90; background: #111216; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: #a9adb9; font: 15px system-ui; transition: opacity .5s; }
+#webSplash.out { opacity: 0; pointer-events: none; }
+#webSplash img { width: min(320px, 60vw); }
+#webSplash .bar { width: 220px; height: 4px; background: #262932; border-radius: 2px; overflow: hidden; }
+#webSplash .bar div { width: 40%; height: 100%; background: #ff8a3d; animation: wsb 1.2s ease-in-out infinite; }
+@keyframes wsb { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+
+/* em pé: pedir para deitar o iPad */
+#webRotate { display: none; }
+@media (orientation: portrait) and (max-width: 1100px) {
+  #webRotate { display: flex; position: fixed; inset: 0; z-index: 95; background: rgba(17,18,22,.96); color: #e6e7eb; align-items: center; justify-content: center; flex-direction: column; gap: 14px; font: 20px system-ui; text-align: center; padding: 30px; }
+  #webRotate .ic { font-size: 64px; transform: rotate(90deg); }
+}

@@ -1,0 +1,4 @@
+Fontes livres incluídas no Furax Studio (licença SIL Open Font License 1.1, texto em OFL.txt;
+Permanent Marker sob licença Apache 2.0). Fonte: projeto Google Fonts (github.com/google/fonts).
+Inter, Montserrat, Poppins, Bebas Neue, Anton, Oswald, Playfair Display, Roboto, Lobster, Pacifico,
+Dancing Script, Archivo Black, Bangers, Permanent Marker.

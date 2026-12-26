@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Furax Studio">
+<meta name="theme-color" content="#111216">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-192.png">
+<title>Furax Studio</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../web/web.css">
+<script type="importmap">
+{ "imports": { "three": "../lib/three/three.module.js", "three/addons/": "../vendor/three/jsm/" } }
+</script>
+</head>
+<body>
+<div id="webSplash"><img src="img/logo-full-dark.png" alt="Furax Studio"><div class="bar"><div></div></div><div>Abrindo o Furax Studio…</div></div>
+<div id="webRotate"><div class="ic">📱</div><div>Deite o iPad para usar o Furax Studio.</div></div>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span id="logo"></span><b>Furax Studio</b></div>
+    <div class="tb-group">
+      <button class="tb icon" data-cmd="undo" title="Desfazer (Ctrl+Z)" data-icon="undo"></button>
+      <button class="tb icon" data-cmd="redo" title="Refazer (Ctrl+Y)" data-icon="redo"></button>
+    </div>
+    <div class="workspaces">
+      <button class="ws" data-ws="edit">Edição</button>
+      <button class="ws active" data-ws="color">Cor</button>
+      <button class="ws" data-ws="effects">Efeitos</button>
+      <button class="ws" data-ws="audio">Áudio</button>
+      <button class="ws" data-ws="graphics">Gráficos e 3D</button>
+    </div>
+    <div class="tb-group right">
+      <button class="tb" data-cmd="gpu" title="Placa de vídeo">Placa de vídeo</button>
+      <button class="tb" data-cmd="encoder" title="Central de exportação">Exportações</button>
+      <button class="tb accent" data-cmd="export" title="Exportar (Ctrl+M)" data-icon="export"> Exportar</button>
+    </div>
+  </header>
+
+  <main id="workspace">
+    <section id="right" class="panel">
+      <nav class="tabs" id="rightTabs">
+        <button data-tab="controls" class="active">Controles de efeito</button>
+        <button data-tab="face">Rosto e pessoa</button>
+        <button data-tab="mixer">Mixer de áudio</button>
+      </nav>
+      <div class="tabbody" id="rightBody"></div>
+    </section>
+
+    <section id="center" class="panel">
+      <div class="panel-title"><span>Programa: <b id="seqName">Sequência 1</b></span><span id="seqInfo"></span></div>
+      <div id="monitor">
+        <canvas id="view"></canvas>
+        <div id="monitorOverlay"></div>
+        <div id="dropHint">Solte os arquivos aqui para importar</div>
+      </div>
+      <div id="miniBar"><div id="miniFill"></div><div id="miniHead"></div></div>
+      <div id="transport">
+        <span id="tcNow" class="tc">00:00:00:00</span>
+        <div class="tr-buttons">
+          <button class="tbtn" data-cmd="markIn" title="Marcar entrada (I)" data-icon="markIn"></button>
+          <button class="tbtn" data-cmd="markOut" title="Marcar saída (O)" data-icon="markOut"></button>
+          <button class="tbtn" data-cmd="toStart" title="Início (Home)" data-icon="toStart"></button>
+          <button class="tbtn" data-cmd="frameBack" title="Quadro anterior (←)" data-icon="stepB"></button>
+          <button class="tbtn big" data-cmd="play" id="playBtn" title="Reproduzir (Espaço)" data-icon="play"></button>
+          <button class="tbtn" data-cmd="frameFwd" title="Próximo quadro (→)" data-icon="stepF"></button>
+          <button class="tbtn" data-cmd="toEnd" title="Fim (End)" data-icon="toEnd"></button>
+          <button class="tbtn" data-cmd="exportFrame" title="Salvar quadro como imagem" data-icon="camera"></button>
+        </div>
+        <div class="tr-right">
+          <select id="quality" title="Qualidade da prévia">
+            <option value="1">Completa</option>
+            <option value="0.5" selected>1/2</option>
+            <option value="0.25">1/4</option>
+          </select>
+          <span id="tcDur" class="tc dim">00:00:00:00</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="dock" class="panel">
+      <div class="panel-title"><span id="dockTitle">Cor Furax</span></div>
+      <div class="tabbody" id="dockBody"></div>
+    </section>
+  </main>
+
+  <section id="bottom">
+    <section id="left" class="panel">
+      <nav class="tabs" id="leftTabs">
+        <button data-tab="project" class="active">Projeto</button>
+        <button data-tab="effects">Efeitos</button>
+        <button data-tab="graphics">Gráficos</button>
+        <button data-tab="three">3D</button>
+      </nav>
+      <div class="tabbody" id="leftBody"></div>
+    </section>
+    <section id="toolcol" class="panel">
+      <button class="tool active" data-tool="select" title="Seleção (V) · Ctrl+clique ou Alt+clique pega só o vídeo ou só o áudio" data-icon="select"></button>
+      <button class="tool" data-tool="trackFwd" title="Selecionar trilha à frente (A) · com Shift, para trás" data-icon="trackFwd"></button>
+      <button class="tool" data-tool="ripple" title="Edição em cascata (B): apara e puxa o resto junto" data-icon="rippleT"></button>
+      <button class="tool" data-tool="rolling" title="Edição rolante (N): move o corte entre dois clipes" data-icon="rolling"></button>
+      <button class="tool" data-tool="rate" title="Esticar velocidade (R): arraste a ponta para acelerar ou deixar lento" data-icon="rate"></button>
+      <button class="tool" data-tool="razor" title="Navalha: cortar (C) · com Shift, corta todas as trilhas" data-icon="razor"></button>
+      <button class="tool" data-tool="slip" title="Deslizar conteúdo (Y): muda o trecho do vídeo sem mover o clipe" data-icon="slip"></button>
+      <button class="tool" data-tool="slide" title="Deslizar clipe (U): move o clipe e ajusta os vizinhos" data-icon="slide"></button>
+      <button class="tool" data-tool="pen" title="Caneta (P): desenha máscara no vídeo selecionado" data-icon="pen"></button>
+      <button class="tool" data-tool="hand" title="Mão (H)" data-icon="hand"></button>
+      <button class="tool" data-tool="zoom" title="Zoom (Z): clique aproxima, Alt+clique afasta" data-icon="zoom"></button>
+      <button class="tool" data-tool="text" title="Texto (T)" data-icon="text"></button>
+      <button class="tool" data-tool="rect" title="Retângulo (clique na trilha de vídeo)" data-icon="rect"></button>
+      <button class="tool" data-tool="ellipse" title="Elipse (clique na trilha de vídeo)" data-icon="ellipse"></button>
+      <span class="hsep"></span>
+      <button class="tbtn cc" data-cmd="quickCaptions" title="Legenda automática: um clique transcreve o clipe selecionado (ou a sequência) e cria as legendas. Opções: Ctrl+Shift+L" data-icon="cc"></button>
+      <span class="hsep"></span>
+      <button class="tool toggle active" id="snapBtn" title="Encaixar (Shift+S)" data-icon="magnet"></button>
+      <button class="tbtn" data-cmd="split" title="Cortar no cursor (Ctrl+K)" data-icon="split"></button>
+      <button class="tbtn" data-cmd="delete" title="Apagar (Delete)" data-icon="trash"></button>
+    </section>
+    <section id="tlpanel" class="panel">
+      <div id="tlToolbar">
+        <span class="seqtab">Sequência 1</span>
+        <span id="tlTc" class="tc big">00:00:00:00</span>
+        <div class="zoom"><span>Zoom</span><input type="range" id="zoom" min="2" max="400" value="40"></div>
+      </div>
+      <div id="timeline">
+        <div id="tlHeaders"></div>
+        <div id="tlScroll">
+          <canvas id="ruler"></canvas>
+          <div id="tlTracks"></div>
+          <div id="playhead"><div class="ph-head"></div></div>
+          <div id="inout"></div>
+        </div>
+      </div>
+    </section>
+    <section id="meters" class="panel"><canvas id="meterCanvas" width="46" height="200"></canvas><div class="mlabel">S &nbsp; S</div></section>
+  </section>
+
+  <footer id="status">
+    <span id="statusMsg">Pronto</span>
+    <span id="aiStatus">IA: carregando…</span>
+    <span id="gpuStatus"></span>
+  </footer>
+</div>
+<div id="toasts"></div>
+<div id="modalRoot"></div>
+<div id="ctxMenu" class="ctx hidden"></div>
+
+<script src="../lib/fflate.js"></script>
+<script src="../web/assets.js"></script>
+<script src="../web/touch.js"></script>
+<script src="../web/boot.js" data-scripts="util.js config.js theme.js state.js gen.js fx2d.js engine.js ai.js render.js media.js audio.js exportcore.js ../web/web-common.js ui.js timeline.js inspector.js library.js app.js dialogs.js keys.js menubar.js prefs.js rendercache.js pro.js graph.js audiofx.js clipai.js captions.js graphics.js welcome.js importers.js tools.js colorroom.js ../web/web-app.js three3d.js"></script>
+</body>
+</html>

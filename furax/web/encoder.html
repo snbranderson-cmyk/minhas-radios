@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<base href="../src/">
+<title>Furax Encoder</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": { "three": "../lib/three/three.module.js", "three/addons/": "../vendor/three/jsm/" } }
+</script>
+</head>
+<body class="enc">
+<span id="logo"></span>
+<canvas id="encCanvas" style="position:fixed;left:0;top:0;width:8px;height:8px"></canvas>
+<div id="toasts"></div>
+<div id="modalRoot"></div>
+<div id="aiStatus" style="display:none"></div>
+<script src="../lib/fflate.js"></script>
+<script src="../lib/mp4-muxer.js"></script>
+<script src="../web/assets.js"></script>
+<script src="../web/boot.js" data-page="encoder" data-scripts="util.js config.js theme.js state.js gen.js fx2d.js engine.js ai.js render.js media.js exportcore.js ../web/web-common.js ../web/web-encoder.js three3d.js"></script>
+</body>
+</html>
